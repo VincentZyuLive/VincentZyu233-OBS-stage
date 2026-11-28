@@ -74,7 +74,7 @@ Windows 双击 `scripts/start-obs-stage.cmd` 即可检查并启动本地服务�
 ./scripts/start-obs-stage.sh
 ```
 
-脚本会先检查服务是否已经运行；已运行时只打开 WebUI，未运行时通过 `uv run obs-stage` 启动。安装后的 Windows 桌面快捷方式名为 `OBS Stage`，关闭终端或控制台窗口即可停止服务。
+脚本会先检查服务是否已经运行；已运行时只打开 WebUI，未运行时通过 `uv run obs-stage` 启动。Windows 桌面快捷方式可运行 `scripts\create-desktop-shortcut.cmd` 生成或刷新，名称为 `OBS Stage`；关闭终端或控制台窗口即可停止服务。
 
 启动参数会原样传给 `obs-stage`，并支持 `--port 7000` 或 `--port=7000` 动态调整健康检查和 Admin 地址：
 
