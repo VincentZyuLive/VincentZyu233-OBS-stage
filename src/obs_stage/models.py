@@ -43,6 +43,7 @@ class ThemeConfig(BaseModel):
 class Branding(BaseModel):
     title: str = "VincentZyu"
     subtitle: str = "点点关注点点三连谢谢喵Thanks♪(･ω･)ﾉ"
+    qq_group: str = "1085190201"
     show_avatar: bool = True
     show_clock: bool = True
     show_scene_label: bool = True

@@ -11,6 +11,7 @@ const brandTitle = document.querySelector("#brandTitle");
 const brandSubtitle = document.querySelector("#brandSubtitle");
 const sceneBadge = document.querySelector("#sceneBadge");
 const clock = document.querySelector("#clock");
+const qqGroupBadge = document.querySelector("#qqGroupBadge");
 const particles = document.querySelector("#particles");
 const statusHud = document.querySelector("#statusHud");
 const statusPill = document.querySelector("#statusPill");
@@ -121,6 +122,8 @@ function renderBranding() {
   clock.hidden = !branding.show_clock;
   sceneBadge.hidden = !branding.show_scene_label;
   sceneBadge.textContent = config.layouts[scene].label.toUpperCase();
+  qqGroupBadge.hidden = !branding.qq_group;
+  qqGroupBadge.textContent = branding.qq_group ? `QQ 群 ${branding.qq_group}` : "";
   if (branding.show_avatar) {
     avatar.src = `/api/avatar?v=${avatarRevision}`;
     avatar.onerror = () => {
