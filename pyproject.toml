@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "obs-stage"
-version = "0.1.0"
+version = "0.1.1"
 description = "Editable watercolor stage overlays for OBS Browser Source"
 readme = "README.md"
 requires-python = ">=3.12"

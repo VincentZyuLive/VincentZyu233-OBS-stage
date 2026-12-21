@@ -226,6 +226,23 @@ body {
   backdrop-filter: blur(6px);
 }
 
+.qq-group-badge {
+  position: absolute;
+  z-index: 8;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 32px;
+  padding: 6px 16px;
+  border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 68%, transparent);
+  backdrop-filter: blur(6px);
+  color: color-mix(in srgb, var(--highlight) 82%, var(--muted));
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
 .clock {
   position: absolute;
   z-index: 8;
