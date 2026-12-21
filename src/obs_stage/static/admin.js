@@ -101,8 +101,8 @@ function sendPreview() {
 }
 
 function resizePreview() {
-  const width = 960;
-  const height = 540;
+  const width = 1600;
+  const height = 900;
   const availableWidth = Math.max(300, elements.previewViewport.clientWidth - 32);
   const availableHeight = Math.min(520, Math.max(280, window.innerHeight * 0.46));
   const scale = Math.min(availableWidth / width, availableHeight / height, 1);
