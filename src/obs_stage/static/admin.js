@@ -120,7 +120,9 @@ function updateSceneUi() {
     tab.classList.toggle("active", tab.dataset.scene === state.activeScene);
   }
   const hudPosition = elements.statusPosition.value || "none";
-  elements.previewFrame.src = `/stage/${state.activeScene}?preview=1&hud=${encodeURIComponent(hudPosition)}`;
+  // Only the admin page should add entries to the browser's joint history.
+  const previewUrl = `/stage/${state.activeScene}?preview=1&hud=${encodeURIComponent(hudPosition)}`;
+  elements.previewFrame.contentWindow.location.replace(previewUrl);
   const stageUrl = state.stageUrls[state.activeScene] || `${location.origin}/stage/${state.activeScene}`;
   const hudUrl = state.hudStageUrls[state.activeScene]?.[hudPosition] || `${stageUrl}?hud=${encodeURIComponent(hudPosition)}`;
   elements.stageUrl.textContent = stageUrl;
@@ -150,9 +152,30 @@ function updateSceneUi() {
   }, 80);
 }
 
-function switchScene(scene) {
+function selectPreview(scene, hud, restore = false) {
+  if (!state.config) return;
   state.activeScene = scene;
+  elements.statusPosition.value = hud;
+  const url = new URL(location.href);
+  url.searchParams.set("screen", scene.replace(/-screen$/, ""));
+  if (hud === "none") url.searchParams.delete("hud");
+  else url.searchParams.set("hud", hud);
+  if (url.href !== location.href) {
+    if (restore) history.replaceState(history.state, "", url);
+    else history.pushState(null, "", url);
+  }
   updateSceneUi();
+}
+
+function restorePreview() {
+  const params = new URLSearchParams(location.search);
+  const scene = `${params.get("screen")}-screen`;
+  const hud = params.get("hud");
+  selectPreview(
+    Object.hasOwn(state.config.layouts, scene) ? scene : "full-screen",
+    [...elements.statusPosition.options].some((option) => option.value === hud) ? hud : "none",
+    true,
+  );
 }
 
 async function saveConfig(showMessage = true) {
@@ -237,7 +260,8 @@ async function boot() {
   state.stageUrls = data.stage_urls;
   state.hudStageUrls = data.hud_stage_urls || {};
   fillForm();
-  switchScene(state.activeScene);
+  restorePreview();
+  window.addEventListener("popstate", restorePreview);
 }
 
 for (const field of fields) {
@@ -256,7 +280,7 @@ for (const field of fields) {
 
 elements.sceneTabs.addEventListener("click", (event) => {
   const tab = event.target.closest(".scene-tab");
-  if (tab) switchScene(tab.dataset.scene);
+  if (tab) selectPreview(tab.dataset.scene, elements.statusPosition.value);
 });
 elements.previewFrame.addEventListener("load", () => {
   resizePreview();
@@ -288,7 +312,7 @@ async function copyText(text, successMessage) {
 byId("copyUrlBtn").addEventListener("click", () => copyText(elements.stageUrl.textContent, "OBS 舞台源地址已复制。"));
 byId("copyUrlSideBtn").addEventListener("click", () => copyText(elements.stageUrl.textContent, "OBS 舞台源地址已复制。"));
 byId("copyStatusUrlBtn").addEventListener("click", () => copyText(elements.statusUrl.textContent, "HUD 舞台地址已复制。"));
-elements.statusPosition.addEventListener("change", updateSceneUi);
+elements.statusPosition.addEventListener("change", () => selectPreview(state.activeScene, elements.statusPosition.value));
 window.addEventListener("resize", resizePreview);
 
 boot().catch((error) => showNotice(`初始化失败：${error.message}`, true));

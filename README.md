@@ -104,6 +104,18 @@ Windows 双击 `scripts/start-obs-stage.cmd` 即可检查并启动本地服务�
 
 完整步骤见 [docs/obs-setup.md](docs/obs-setup.md)。
 
+## 控制台预览链接
+
+控制台以 1600×900 渲染舞台，再等比缩放到预览区。切换场景或 HUD 时，地址栏会同步更新。刷新、收藏或使用浏览器前进和后退都能恢复对应的预览组合。
+
+```text
+http://127.0.0.1:6162/admin?screen=no
+http://127.0.0.1:6162/admin?screen=half&hud=bottom
+http://127.0.0.1:6162/admin?screen=full&hud=corner
+```
+
+`screen` 支持 `no`、`half`、`full`，默认 `full`。`hud` 支持 `none`、`corner`、`bottom`、`top`，默认 `none`（地址栏省略）。无效参数分别回退到默认值。OBS 浏览器源仍使用 `/stage/…` 地址。
+
 ## 🔌 可选 OBS WebSocket
 
 在 OBS 的“工具 → WebSocket 服务器设置”中启用服务器，然后把地址和密码填入 WebUI。WebUI 可以：
